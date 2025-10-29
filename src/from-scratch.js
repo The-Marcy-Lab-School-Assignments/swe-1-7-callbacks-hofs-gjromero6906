@@ -1,78 +1,88 @@
 // Create callback functions for Higher-Order Functions:
 const logEachValue = (values) => { 
-  for(let i = 0; i < values.length; i++) {
-    console.log(`Value: ${values[i]}, index: ${i}.`);
-  }
+  values.forEach((value,i) =>  console.log(`Value: ${values[i]}, index: ${i}.`));
+  // for(let i = 0; i < values.length; i++) {
+  //   console.log(`Value: ${values[i]}, index: ${i}.`);
+  // }
+  //original forloop in comments
 };
 
 const makePeopleHappy = (people) => {
-  for(let i = 0; i < people.length; i++){
-    people[i].isHappy = true;
-  }
+  people.forEach(peep => peep.isHappy =true);
+  // for(let i = 0; i < people.length; i++){
+  //   people[i].isHappy = true;
+  // }
  };
 
 const getEvenNumbers = (nums) => { 
-  let evenNums = [];
-  for(let i = 0 ; i < nums.length ; i++){
-    if(nums[i] % 2 === 0){
-      evenNums.push(nums[i]);
-    }
-  }
-  return evenNums;
+  return nums.filter(num =>num % 2 === 0);
+  // let evenNums = [];
+  // for(let i = 0 ; i < nums.length ; i++){
+  //   if(nums[i] % 2 === 0){
+  //     evenNums.push(nums[i]);
+  //   }
+  // }
+  // return evenNums;
 };
 
 const doubleEveryNumber = (nums) => {
-  let doubledNums = [];
-  for (let i = 0; i < nums.length; i++){
-    doubledNums.push(nums[i]*2);
-  }
-  return doubledNums;
+  return nums.map(num => num *2);
+  // let doubledNums = [];
+  // for (let i = 0; i < nums.length; i++){
+  //   doubledNums.push(nums[i]*2);
+  // }
+  // return doubledNums;
 };
 
 const convertToBooleans = (values) => { 
-  let trueOrFalse =[];
-  for (let i = 0; i < values.length; i++){
-    if (values[i]){
-      trueOrFalse.push(true);
-    }else{
-      trueOrFalse.push(false);
-    }
-  }
-  return trueOrFalse;
+  return values.map(value =>value?true:false);
+  // let trueOrFalse =[];
+  // for (let i = 0; i < values.length; i++){
+  //   if (values[i]){
+  //     trueOrFalse.push(true);
+  //   }else{
+  //     trueOrFalse.push(false);
+  //   }
+  // }
+  // return trueOrFalse;
 };
 
 // Create your own Higher Order Functions:
 const myForEach = (array,callback) => {
-  for(let i = 0; i < array.length; i++){
-    callback(array[i]);
-  }
+  return array.forEach(current => callback(current));
+  // for(let i = 0; i < array.length; i++){
+  //   callback(array[i]);
+  // }
  };
 
 const myMap = (array,transform) => {
-  let newArry = [];
-  for(let i = 0; i < array.length; i++){
-    let temp = transform(array[i]);
-    newArry.push(temp);
-  }
-  return newArry;
+  return array.map(value => transform(value));
+  // let newArry = [];
+  // for(let i = 0; i < array.length; i++){
+  //   let temp = transform(array[i]);
+  //   newArry.push(temp);
+  // }
+  // return newArry;
  };
 
 const myFilter = (array,test) => { 
-  let newArry = [];
-  for(let i = 0; i < array.length; i++){
-    if(test(array[i])){
-      newArry.push(array[i]);
-    }
-  }
-  return newArry;
+  return array.filter(value => test(value));
+  // let newArry = [];
+  // for(let i = 0; i < array.length; i++){
+  //   if(test(array[i])){
+  //     newArry.push(array[i]);
+  //   }
+  // }
+  // return newArry;
 };
 
 const myFind = (array,test) => {
-  for(let i = 0; i < array.length; i++){
-    if(test(array[i])){
-      return array[i];
-    }
-  }
+  return array.find(value => test(value));
+  // for(let i = 0; i < array.length; i++){
+  //   if(test(array[i])){
+  //     return array[i];
+  //   }
+  // }
  };
 
 // Use Array.sort() and provide the correct callback sorting function:
